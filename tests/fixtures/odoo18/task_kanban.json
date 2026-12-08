@@ -1,0 +1,5 @@
+{
+  "url": "http://fix18.localhost:9283/odoo/all-tasks?view_type=kanban",
+  "title": "All Tasks",
+  "odoo_version": "18.0"
+}

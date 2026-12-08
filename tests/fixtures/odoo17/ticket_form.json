@@ -1,0 +1,5 @@
+{
+  "url": "http://fix17.localhost:9183/web#id=26&model=helpdesk.ticket&view_type=form&cids=1",
+  "title": "Odoo - Fixture ticket with customer (#26)",
+  "odoo_version": "17.0"
+}

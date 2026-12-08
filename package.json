@@ -1,0 +1,14 @@
+{
+  "name": "odoo-to-claude",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Chromium extension: open a Claude Code session (CLI or Desktop) from any Odoo record, with the context read from the screen.",
+  "license": "MIT",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2"
+  }
+}

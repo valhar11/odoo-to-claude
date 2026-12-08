@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Odoo vers Claude",
+  "short_name": "Odoo→Claude",
+  "version": "0.1.0",
+  "description": "Ouvre une session Claude Code (terminal ou Desktop) dans le bon dossier depuis une fiche Odoo, avec le contexte lu à l'écran.",
+  "minimum_chrome_version": "122",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "action": {
+    "default_title": "Ouvrir dans Claude",
+    "default_popup": "src/popup/popup.html",
+    "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" }
+  },
+  "icons": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "background": { "service_worker": "src/background.js" },
+  "options_page": "src/options/options.html",
+  "commands": {
+    "_execute_action": {
+      "suggested_key": { "default": "Alt+Shift+C", "mac": "Alt+Shift+C" },
+      "description": "Ouvrir la fiche affichée dans Claude"
+    }
+  }
+}

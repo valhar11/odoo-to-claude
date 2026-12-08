@@ -1,0 +1,5 @@
+{
+  "url": "http://fix17.localhost:9183/web#action=mail.action_discuss&cids=1",
+  "title": "Odoo",
+  "odoo_version": "17.0"
+}

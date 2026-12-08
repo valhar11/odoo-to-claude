@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <title>Odoo vers Claude : réglages</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <h1>Odoo vers Claude</h1>
+    <p class="lead">
+      L’extension lit la fiche Odoo affichée (sans jamais appeler Odoo), écrit le contexte dans un fichier du dossier du projet,
+      puis ouvre Claude Code avec un court prompt qui pointe vers ce fichier.
+    </p>
+
+    <section>
+      <h2>1. Dossier qui contient tes projets</h2>
+      <p>Un sous-dossier par client ou projet (ex. <code>ACME</code>, <code>ALFA_19</code>).</p>
+      <button id="pick" type="button">Choisir le dossier…</button>
+      <span id="picked" class="muted"></span>
+      <label for="base-path">Chemin complet de ce dossier (le navigateur ne le donne pas, il sert aux liens Claude) :</label>
+      <input id="base-path" type="text" placeholder="/Users/moi/Projets" spellcheck="false" autocomplete="off" />
+      <p id="path-check" class="check"></p>
+      <button id="test-access" type="button">Vérifier l’accès</button>
+      <span id="access-result" class="muted"></span>
+    </section>
+
+    <section>
+      <h2>2. Ouverture</h2>
+      <fieldset>
+        <legend>Bouton mis en avant</legend>
+        <label><input type="radio" name="mode" value="cli" /> Terminal (Claude Code CLI)</label>
+        <label><input type="radio" name="mode" value="desktop" /> Claude Desktop</label>
+      </fieldset>
+      <label><input id="open-tabs" type="checkbox" /> Ouvrir un instant les onglets de la fiche (Description, Estimation…) pour lire leur contenu, puis revenir à l’onglet affiché</label>
+      <label for="max-records">Nombre maximum de fiches ouvertes en une fois (vue liste) :</label>
+      <input id="max-records" type="number" min="1" max="20" />
+      <label for="retention">Supprimer les fichiers de contexte de plus de N jours (0 : ne jamais supprimer) :</label>
+      <input id="retention" type="number" min="0" max="365" />
+    </section>
+
+    <section>
+      <h2>3. Profil</h2>
+      <p>Profil actif : <strong id="profile-name"></strong> <span id="profile-source" class="muted"></span></p>
+      <label for="profile-file">Importer un profil (fichier JSON) :</label>
+      <input id="profile-file" type="file" accept="application/json,.json" />
+      <button id="profile-reset" type="button">Revenir au profil standard</button>
+      <ul id="profile-messages" class="messages"></ul>
+    </section>
+
+    <section>
+      <h2>4. Dossiers retenus</h2>
+      <p class="muted">Choix mémorisés quand un dossier ne pouvait pas être deviné.</p>
+      <ul id="remembered"></ul>
+    </section>
+
+    <p id="saved" class="muted" role="status"></p>
+
+    <script src="../lib/util.js"></script>
+    <script src="../lib/profile.js"></script>
+    <script src="../lib/folder.js"></script>
+    <script src="../lib/links.js"></script>
+    <script src="../lib/handoff.js"></script>
+    <script src="../lib/fs.js"></script>
+    <script src="../lib/settings.js"></script>
+    <script src="options.js"></script>
+  </body>
+</html>

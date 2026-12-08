@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <title>Odoo vers Claude</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <strong>Odoo vers Claude</strong>
+      <a href="#" id="open-options" title="Réglages">Réglages</a>
+    </header>
+    <main>
+      <p id="status" class="status" role="status">Lecture de la page…</p>
+      <div id="setup" class="box warn" hidden></div>
+      <div id="permission" class="box warn" hidden>
+        <p>L’accès au dossier de base doit être confirmé.</p>
+        <button id="grant" type="button">Autoriser l’accès au dossier</button>
+      </div>
+      <ul id="records" class="records"></ul>
+      <div id="actions" class="actions" hidden>
+        <button id="launch-cli" type="button" data-mode="cli">Terminal (CLI)</button>
+        <button id="launch-desktop" type="button" data-mode="desktop">Claude Desktop</button>
+      </div>
+      <div id="result" class="box" hidden></div>
+      <ul id="messages" class="messages"></ul>
+    </main>
+    <script src="../lib/util.js"></script>
+    <script src="../lib/html2md.js"></script>
+    <script src="../lib/profile.js"></script>
+    <script src="../lib/folder.js"></script>
+    <script src="../lib/links.js"></script>
+    <script src="../lib/handoff.js"></script>
+    <script src="../lib/fs.js"></script>
+    <script src="../lib/settings.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

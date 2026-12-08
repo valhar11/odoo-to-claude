@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en-US">
+<head><meta charset="utf-8"><title>ACME-12 - Export CSV</title>
+<script>var odoo = { __session_info__: {"server_version": "17.0", "server_version_info": [17, 0, 0, "final", 0, ""]} };</script>
+</head>
+<body class="o_web_client">
+<div class="o_action_manager">
+  <div class="o_action o_view_controller o_form_view o_project_task_form_view">
+    <div class="o_control_panel"><ol class="breadcrumb o_breadcrumb"><li class="breadcrumb-item"><a href="#">Tasks</a></li><li class="breadcrumb-item active o_last_breadcrumb_item"><span>Export CSV</span></li></ol>
+      <div class="o_form_status_indicator"><div class="o_form_status_indicator_buttons invisible"><button class="o_form_button_save">Save</button></div></div>
+    </div>
+    <div class="o_form_renderer">
+      <div class="o_form_statusbar"><div name="stage_id" class="o_field_widget o_field_statusbar"><div class="o_statusbar_status"><button class="btn o_arrow_button" aria-checked="false"><span>New</span></button><button class="btn o_arrow_button o_arrow_button_current" aria-checked="true" aria-current="step"><span>In Progress</span></button><button class="btn o_arrow_button" aria-checked="false"><span>Done</span></button></div></div></div>
+      <div class="o_form_sheet_bg"><div class="o_form_sheet">
+        <div class="oe_title"><h1><div name="name" class="o_field_widget o_field_char"><input id="name_0" class="o_input" value="Export CSV"></div></h1></div>
+        <div class="o_group"><div class="o_inner_group">
+          <div class="o_wrap_field"><div class="o_cell o_wrap_label"><label class="o_form_label" for="code_0">Task Number</label></div><div class="o_cell"><div name="code" class="o_field_widget o_field_char o_readonly_modifier"><span id="code_0">ACME-12</span></div></div></div>
+          <div class="o_wrap_field"><div class="o_cell o_wrap_label"><label class="o_form_label" for="project_id_0">Project</label></div><div class="o_cell"><div name="project_id" class="o_field_widget o_field_many2one"><div class="o_field_many2one_selection"><input id="project_id_0" class="o_input" value="ACME - Odoo"></div></div></div></div>
+          <div class="o_wrap_field"><div class="o_cell o_wrap_label"><label class="o_form_label" for="user_ids_0">Assignees</label></div><div class="o_cell"><div name="user_ids" class="o_field_widget o_field_many2many_avatar_user"><div class="o_field_tags"><span class="o_tag"><span class="o_tag_badge_text">Alice</span></span><span class="o_tag"><span class="o_tag_badge_text">Bob</span></span><input id="user_ids_0" class="o_input" value=""></div></div></div></div>
+          <div class="o_wrap_field"><div class="o_cell o_wrap_label"><label class="o_form_label" for="allocated_hours_0">Allocated Hours</label></div><div class="o_cell"><div name="allocated_hours" class="o_field_widget o_field_float_time"><input id="allocated_hours_0" class="o_input" value="12:30"></div></div></div>
+          <div class="o_wrap_field"><div class="o_cell o_wrap_label"><label class="o_form_label" for="x_custom_0">Custom note</label></div><div class="o_cell"><div name="x_custom" class="o_field_widget o_field_char"><input id="x_custom_0" class="o_input" value="Visible custom value"></div></div></div>
+        </div></div>
+        <div class="o_notebook"><div class="o_notebook_headers"><ul class="nav nav-tabs"><li class="nav-item"><a class="nav-link active" href="#" name="description_page">Description</a></li><li class="nav-item"><a class="nav-link" href="#" name="extra_info">Extra Info</a></li></ul></div>
+          <div class="o_notebook_content tab-content"><div class="tab-pane active">
+            <div name="description" class="o_field_widget o_field_html"><div class="note-editable odoo-editor-editable" contenteditable="true"><h2>Context</h2><p>The customer wants a <strong>CSV export</strong>.</p><table><tbody><tr><th>Field</th><th>Format</th></tr><tr><td>Date</td><td>YYYY-MM-DD</td></tr></tbody></table></div></div>
+          </div></div>
+        </div>
+      </div></div>
+    </div>
+  </div>
+</div>
+</body></html>

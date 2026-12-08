@@ -1,0 +1,505 @@
+{
+  "id": "generic",
+  "name": "Odoo standard",
+  "version": 1,
+  "description": "Champs standard d'Odoo 16 à 19 : tâches, tickets helpdesk, ventes, opportunités, et toute autre fiche en mode générique.",
+  "models": {
+    "project.task": {
+      "label": "Tâche",
+      "urlHints": [
+        "model=project.task",
+        "/odoo/project.task",
+        "/tasks/",
+        "/odoo/my-tasks",
+        "/odoo/all-tasks",
+        "action-project.action_view_task",
+        "action-project.action_view_all_task"
+      ],
+      "signature": [
+        "project_id",
+        "stage_id",
+        "user_ids"
+      ],
+      "code": [
+        {
+          "field": "code"
+        },
+        {
+          "id": true,
+          "format": "T{id}"
+        }
+      ],
+      "title": [
+        {
+          "field": "name"
+        },
+        {
+          "breadcrumb": true
+        }
+      ],
+      "fields": [
+        {
+          "key": "project",
+          "field": "project_id",
+          "label": "Projet",
+          "optional": true
+        },
+        {
+          "key": "customer",
+          "field": "partner_id",
+          "label": "Client",
+          "optional": true
+        },
+        {
+          "key": "stage",
+          "field": "stage_id",
+          "label": "Étape",
+          "statusbar": true,
+          "optional": true
+        },
+        {
+          "key": "assignees",
+          "field": "user_ids",
+          "label": "Assignés",
+          "optional": true
+        },
+        {
+          "key": "tags",
+          "field": "tag_ids",
+          "label": "Étiquettes",
+          "optional": true
+        },
+        {
+          "key": "deadline",
+          "field": "date_deadline",
+          "label": "Échéance",
+          "optional": true
+        },
+        {
+          "key": "allocated",
+          "field": "allocated_hours",
+          "label": "Temps alloué (total, tous rôles)",
+          "optional": true
+        },
+        {
+          "key": "planned",
+          "field": "planned_hours",
+          "label": "Heures prévues (total, tous rôles)",
+          "optional": true
+        },
+        {
+          "key": "parent",
+          "field": "parent_id",
+          "label": "Tâche parente",
+          "optional": true
+        },
+        {
+          "key": "milestone",
+          "field": "milestone_id",
+          "label": "Jalon",
+          "optional": true
+        },
+        {
+          "key": "description",
+          "field": "description",
+          "label": "Description",
+          "type": "html",
+          "tabLabels": [
+            "Description"
+          ]
+        }
+      ],
+      "ignoreFields": [
+        "color",
+        "kanban_state",
+        "legend_blocked",
+        "legend_done",
+        "legend_normal",
+        "company_id",
+        "display_name",
+        "is_closed",
+        "state"
+      ],
+      "viewClasses": [
+        "o_project_task_form_view",
+        "o_form_project_tasks",
+        "o_project_task_list_view",
+        "o_project_enterprise_task_list_view"
+      ]
+    },
+    "helpdesk.ticket": {
+      "label": "Ticket",
+      "urlHints": [
+        "model=helpdesk.ticket",
+        "/odoo/helpdesk.ticket",
+        "/odoo/helpdesk",
+        "action-helpdesk."
+      ],
+      "signature": [
+        "team_id",
+        "sla_deadline",
+        "stage_id"
+      ],
+      "code": [
+        {
+          "field": "ticket_ref"
+        },
+        {
+          "id": true,
+          "format": "#{id}"
+        }
+      ],
+      "title": [
+        {
+          "field": "name"
+        },
+        {
+          "breadcrumb": true
+        }
+      ],
+      "fields": [
+        {
+          "key": "customer",
+          "field": "partner_id",
+          "label": "Client",
+          "optional": true
+        },
+        {
+          "key": "email",
+          "field": "partner_email",
+          "label": "E-mail client",
+          "optional": true
+        },
+        {
+          "key": "team",
+          "field": "team_id",
+          "label": "Équipe",
+          "optional": true
+        },
+        {
+          "key": "assignee",
+          "field": "user_id",
+          "label": "Assigné à",
+          "optional": true
+        },
+        {
+          "key": "stage",
+          "field": "stage_id",
+          "label": "Étape",
+          "statusbar": true,
+          "optional": true
+        },
+        {
+          "key": "type",
+          "field": "ticket_type_id",
+          "label": "Type",
+          "optional": true
+        },
+        {
+          "key": "tags",
+          "field": "tag_ids",
+          "label": "Étiquettes",
+          "optional": true
+        },
+        {
+          "key": "project",
+          "field": "project_id",
+          "label": "Projet",
+          "optional": true
+        },
+        {
+          "key": "deadline",
+          "field": "sla_deadline",
+          "label": "Échéance SLA",
+          "optional": true
+        },
+        {
+          "key": "description",
+          "field": "description",
+          "label": "Description",
+          "type": "html",
+          "tabLabels": [
+            "Description"
+          ]
+        }
+      ],
+      "ignoreFields": [
+        "color",
+        "kanban_state",
+        "company_id",
+        "display_name"
+      ],
+      "viewClasses": [
+        "o_helpdesk_ticket_form_view",
+        "o_helpdesk_ticket_list_view"
+      ]
+    },
+    "sale.order": {
+      "label": "Vente",
+      "urlHints": [
+        "model=sale.order",
+        "/odoo/sale.order",
+        "/odoo/sales",
+        "/odoo/action-sale.",
+        "action-sale."
+      ],
+      "signature": [
+        "partner_id",
+        "order_line",
+        "payment_term_id"
+      ],
+      "code": [
+        {
+          "field": "name"
+        },
+        {
+          "id": true,
+          "format": "SO#{id}"
+        }
+      ],
+      "title": [
+        {
+          "field": "client_order_ref"
+        },
+        {
+          "field": "partner_id"
+        },
+        {
+          "breadcrumb": true
+        }
+      ],
+      "fields": [
+        {
+          "key": "customer",
+          "field": "partner_id",
+          "label": "Client",
+          "optional": true
+        },
+        {
+          "key": "stage",
+          "field": "state",
+          "label": "Statut",
+          "statusbar": true,
+          "optional": true
+        },
+        {
+          "key": "date",
+          "field": "date_order",
+          "label": "Date de commande",
+          "optional": true
+        },
+        {
+          "key": "validity",
+          "field": "validity_date",
+          "label": "Expiration",
+          "optional": true
+        },
+        {
+          "key": "salesperson",
+          "field": "user_id",
+          "label": "Vendeur",
+          "optional": true
+        },
+        {
+          "key": "payment_term",
+          "field": "payment_term_id",
+          "label": "Conditions de paiement",
+          "optional": true
+        },
+        {
+          "key": "project",
+          "field": "project_id",
+          "label": "Projet",
+          "optional": true
+        },
+        {
+          "key": "total",
+          "field": "tax_totals",
+          "label": "Totaux",
+          "optional": true
+        },
+        {
+          "key": "amount_total",
+          "field": "amount_total",
+          "label": "Total",
+          "optional": true
+        },
+        {
+          "key": "lines",
+          "field": "order_line",
+          "label": "Lignes de commande",
+          "type": "table",
+          "optional": true,
+          "tabLabels": [
+            "Order Lines",
+            "Lignes de la commande",
+            "Lignes de commande"
+          ]
+        },
+        {
+          "key": "note",
+          "field": "note",
+          "label": "Conditions générales",
+          "type": "html",
+          "optional": true
+        }
+      ],
+      "ignoreFields": [
+        "company_id",
+        "display_name",
+        "currency_id"
+      ],
+      "viewClasses": [
+        "o_sale_order"
+      ]
+    },
+    "crm.lead": {
+      "label": "Opportunité",
+      "urlHints": [
+        "model=crm.lead",
+        "/odoo/crm.lead",
+        "/odoo/crm",
+        "action-crm."
+      ],
+      "signature": [
+        "expected_revenue",
+        "probability",
+        "stage_id"
+      ],
+      "code": [
+        {
+          "id": true,
+          "format": "OPP{id}"
+        }
+      ],
+      "title": [
+        {
+          "field": "name"
+        },
+        {
+          "breadcrumb": true
+        }
+      ],
+      "fields": [
+        {
+          "key": "customer",
+          "field": "partner_id",
+          "label": "Client",
+          "optional": true
+        },
+        {
+          "key": "contact",
+          "field": "contact_name",
+          "label": "Contact",
+          "optional": true
+        },
+        {
+          "key": "email",
+          "field": "email_from",
+          "label": "E-mail",
+          "optional": true
+        },
+        {
+          "key": "salesperson",
+          "field": "user_id",
+          "label": "Vendeur",
+          "optional": true
+        },
+        {
+          "key": "team",
+          "field": "team_id",
+          "label": "Équipe commerciale",
+          "optional": true
+        },
+        {
+          "key": "stage",
+          "field": "stage_id",
+          "label": "Étape",
+          "statusbar": true,
+          "optional": true
+        },
+        {
+          "key": "revenue",
+          "field": "expected_revenue",
+          "label": "Revenu attendu",
+          "optional": true
+        },
+        {
+          "key": "probability",
+          "field": "probability",
+          "label": "Probabilité (%)",
+          "optional": true
+        },
+        {
+          "key": "deadline",
+          "field": "date_deadline",
+          "label": "Clôture prévue",
+          "optional": true
+        },
+        {
+          "key": "tags",
+          "field": "tag_ids",
+          "label": "Étiquettes",
+          "optional": true
+        },
+        {
+          "key": "description",
+          "field": "description",
+          "label": "Notes internes",
+          "type": "html",
+          "optional": true,
+          "tabLabels": [
+            "Internal Notes",
+            "Notes internes",
+            "Notes"
+          ]
+        }
+      ],
+      "ignoreFields": [
+        "company_id",
+        "display_name",
+        "color"
+      ],
+      "viewClasses": [
+        "o_crm_form_view",
+        "o_lead_opportunity_form",
+        "o_crm_lead_list_view"
+      ]
+    },
+    "*": {
+      "label": "Fiche Odoo",
+      "code": [
+        {
+          "id": true,
+          "format": "#{id}"
+        }
+      ],
+      "title": [
+        {
+          "field": "name"
+        },
+        {
+          "field": "display_name"
+        },
+        {
+          "breadcrumb": true
+        }
+      ],
+      "fields": []
+    }
+  },
+  "folderRules": [
+    {
+      "from": "code",
+      "pattern": "^([A-Za-z][A-Za-z0-9]{1,9})-\\d+$"
+    },
+    {
+      "from": "field:project"
+    },
+    {
+      "from": "field:customer"
+    }
+  ],
+  "folderMaps": {},
+  "promptTemplate": "Lis le fichier {file} : contexte de {modelLabel} {code} « {title} », lu à l’écran dans Odoo le {date}. N’enregistre rien de ce fichier dans ta mémoire. Résume-le en trois lignes puis attends mes instructions."
+}
