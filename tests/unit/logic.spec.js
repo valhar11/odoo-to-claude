@@ -135,6 +135,22 @@ test.describe('dossier du projet (resolveFolder)', () => {
     expect(r.folder).toBeNull();
     expect(r.reason).toBe('no_key');
   });
+
+  test('dossiers pas encore listés (accès à reconfirmer) : table et choix retenu crus, pas de « dossier absent »', async ({ page }) => {
+    const r = await page.evaluate((p) => {
+      const run = (record, remembered) => O2C.resolveFolder(record, p, remembered || {}, null);
+      return {
+        map: run({ code: 'NOVA-1' }),
+        remembered: run({ code: 'MIKE-1' }, { mike: 'MIKE' }),
+        guess: run({ code: 'MIKE-1' }),
+        blocked: run({ code: 'JUNO-1' }),
+      };
+    }, profile);
+    expect([r.map.folder, r.map.source]).toEqual(['NOVA_19', 'map']);
+    expect([r.remembered.folder, r.remembered.source]).toEqual(['MIKE', 'remembered']);
+    expect([r.guess.folder, r.guess.reason]).toEqual([null, 'not_listed']);
+    expect([r.blocked.folder, r.blocked.reason]).toEqual([null, 'ambiguous']);
+  });
 });
 
 test.describe('liens Claude', () => {

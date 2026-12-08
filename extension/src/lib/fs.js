@@ -62,6 +62,8 @@
   // 'granted' | 'prompt' | 'denied' | 'missing'. Tests can force a state with chrome.storage.
   fsx.permissionState = async function (handle, simulate) {
     if (!handle) return 'missing';
+    // Tests only: 'prompt-grant' stays 'prompt' until ensurePermission is called.
+    if (simulate === 'prompt-grant') return fsx.simulatedGrant ? 'granted' : 'prompt';
     if (simulate) return simulate;
     if (typeof handle.queryPermission !== 'function') return 'granted';
     return handle.queryPermission({ mode: 'readwrite' });
@@ -69,6 +71,10 @@
 
   // Must run inside a user gesture (click) when the state is 'prompt'.
   fsx.ensurePermission = async function (handle, simulate) {
+    if (simulate === 'prompt-grant' && handle) {
+      fsx.simulatedGrant = true;
+      return 'granted';
+    }
     const state = await fsx.permissionState(handle, simulate);
     if (state === 'granted' || state === 'missing' || simulate) return state;
     if (typeof handle.requestPermission !== 'function') return state;

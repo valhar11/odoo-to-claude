@@ -219,6 +219,63 @@ test.describe('configuration manquante ou cassée', () => {
     }
   });
 
+  test('accès à reconfirmer, dossier connu par la table : un clic autorise, liste et ouvre', async () => {
+    const customProfile = {
+      id: 't', name: 'Table', version: 1, extends: 'generic',
+      folderRules: [{ from: 'code', pattern: '^([A-Z]+)-\\d+$', map: 'clients' }],
+      folderMaps: { clients: { ACME: 'ACME' } },
+    };
+    const s = await start({ folders: ['ACME', 'Other'], settings: { customProfile, testSimulatePermission: 'prompt-grant' } });
+    try {
+      const popup = await popupFor(s);
+      await expect(popup.locator('#permission')).toBeVisible();
+      await expect(popup.locator('.record select')).toHaveValue('ACME');
+      await expect(popup.locator('.record .notes')).not.toContainText('n’existe pas');
+      await expect(popup.locator('#launch-cli')).toBeEnabled();
+      await popup.click('#launch-cli');
+      await expect(popup.locator('#result')).toContainText('Contexte écrit');
+      const [link] = await waitLinks(s.admin, 1);
+      expect(new URL(link).searchParams.get('cwd')).toBe('/Users/test/Projects/ACME');
+      await expect(popup.locator('#permission')).toBeHidden();
+    } finally {
+      await s.env.context.close();
+    }
+  });
+
+  test('accès à reconfirmer, dossier de la table absent en réalité : rien n’est ouvert, le dossier de base est nommé', async () => {
+    const customProfile = {
+      id: 't', name: 'Table', version: 1, extends: 'generic',
+      folderRules: [{ from: 'code', pattern: '^([A-Z]+)-\\d+$', map: 'clients' }],
+      folderMaps: { clients: { ACME: 'Disparu' } },
+    };
+    const s = await start({ folders: ['Other'], settings: { customProfile, testSimulatePermission: 'prompt-grant' } });
+    try {
+      const popup = await popupFor(s);
+      await expect(popup.locator('.record select')).toHaveValue('Disparu');
+      await popup.click('#launch-cli');
+      await expect(popup.locator('#result')).toContainText('Dossier à choisir');
+      await expect(popup.locator('.record .notes')).toContainText('Le dossier prévu (Disparu) n’existe pas dans « Projects »');
+      await expect(popup.locator('#launch-cli')).toBeDisabled();
+      expect(await h.testLinks(s.admin)).toEqual([]);
+    } finally {
+      await s.env.context.close();
+    }
+  });
+
+  test('accès à reconfirmer sans table : demande d’autoriser, pas de « dossier absent »', async () => {
+    const s = await start({ folders: ['ACME'], settings: { testSimulatePermission: 'prompt-grant' } });
+    try {
+      const popup = await popupFor(s);
+      await expect(popup.locator('.record .notes')).toContainText('Autorise l’accès au dossier de base');
+      await expect(popup.locator('#launch-cli')).toBeDisabled();
+      await popup.click('#grant');
+      await expect(popup.locator('.record select')).toHaveValue('ACME');
+      await expect(popup.locator('#launch-cli')).toBeEnabled();
+    } finally {
+      await s.env.context.close();
+    }
+  });
+
   test('accès refusé', async () => {
     const s = await start({ folders: ['ACME'], settings: { testSimulatePermission: 'denied' } });
     try {

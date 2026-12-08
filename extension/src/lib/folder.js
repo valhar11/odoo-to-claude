@@ -70,14 +70,17 @@
 
   // Returns { folder, key, source, candidates, reason }.
   //   source: 'remembered' | 'map' | 'match' | null
-  //   reason (when folder is null): 'no_key' | 'no_match' | 'ambiguous' | 'missing_folder'
+  //   reason (when folder is null): 'no_key' | 'no_match' | 'ambiguous' | 'missing_folder' | 'not_listed'
+  // folders === null means "not listed yet" (folder access still to be confirmed): table and
+  // remembered targets are trusted for now and checked again once the folders are listed.
   O2C.resolveFolder = function (record, profile, remembered, folders) {
     const rules = (profile && profile.folderRules) || [];
     const maps = (profile && profile.folderMaps) || {};
     const keys = O2C.folderKeys(record, rules);
+    const listed = folders !== null;
     const existing = folders || [];
     const exists = function (name) {
-      return existing.indexOf(name) !== -1;
+      return !listed || existing.indexOf(name) !== -1;
     };
     if (!keys.length) return { folder: null, key: null, source: null, candidates: [], reason: 'no_key' };
     let firstProblem = null;
@@ -110,6 +113,10 @@
         }
       }
       if (keys[i].rule.match === false) continue;
+      if (!listed) {
+        firstProblem = firstProblem || { key: key, reason: 'not_listed', candidates: [] };
+        continue;
+      }
       const matches = O2C.matchFolders(key, existing);
       if (matches.length === 1) return { folder: matches[0], key: key, source: 'match', candidates: [], reason: null };
       if (matches.length > 1) {

@@ -9,7 +9,7 @@
     extraction: null,
     baseHandle: null,
     permission: 'missing',
-    folders: [],
+    folders: null, // null until the base folder could be listed
     choices: [], // per record: { folder, auto, key, remember }
     busy: false,
   };
@@ -92,10 +92,18 @@
       case 'ambiguous':
         return 'Plusieurs dossiers possibles pour « ' + choice.key + ' » : choisis-le.';
       case 'missing_folder':
-        return 'Le dossier prévu (' + (choice.candidates || []).join(', ') + ') n’existe pas dans le dossier de base : choisis-en un autre.';
+        return (
+          'Le dossier prévu (' + (choice.candidates || []).join(', ') + ') n’existe pas dans « ' + baseName() + ' » : choisis-en un autre, ou vérifie le dossier de base dans les réglages.'
+        );
+      case 'not_listed':
+        return 'Autorise l’accès au dossier de base pour trouver le dossier de « ' + choice.key + ' ».';
       default:
         return '';
     }
+  }
+
+  function baseName() {
+    return (state.baseHandle && state.baseHandle.name) || 'le dossier de base';
   }
 
   function renderRecords() {
@@ -111,7 +119,9 @@
       const select = el('select', { 'data-index': String(index), 'aria-label': 'Dossier du projet' });
       if (!choice.folder && choice.folder !== '') select.appendChild(el('option', { value: '__none__', text: 'Choisir un dossier…' }));
       select.appendChild(el('option', { value: '', text: '(dossier de base)' }));
-      state.folders.forEach(function (name) {
+      const names = (state.folders || []).slice();
+      if (choice.folder && names.indexOf(choice.folder) === -1) names.push(choice.folder);
+      names.forEach(function (name) {
         select.appendChild(el('option', { value: name, text: name }));
       });
       select.value = choice.folder === null || choice.folder === undefined ? '__none__' : choice.folder;
@@ -154,7 +164,7 @@
   function updateActions() {
     const ready =
       !state.busy &&
-      state.permission === 'granted' &&
+      (state.permission === 'granted' || state.permission === 'prompt') &&
       state.choices.length > 0 &&
       state.choices.every(function (c) {
         return c.folder !== null && c.folder !== undefined;
@@ -177,6 +187,7 @@
     if (state.permission !== 'granted') return;
     try {
       state.folders = await O2C.fs.listFolders(state.baseHandle);
+      $('permission').hidden = true;
     } catch (e) {
       state.permission = 'missing';
       showSetup('Le dossier de base est introuvable (déplacé ou supprimé ?). Choisis-le à nouveau dans les réglages.');
@@ -214,6 +225,18 @@
       // The click is the user gesture the browser needs to confirm folder access.
       const permission = await O2C.fs.ensurePermission(state.baseHandle, state.settings.testSimulatePermission);
       if (permission !== 'granted') throw new Error('Accès au dossier de base non accordé.');
+      if (state.folders === null) {
+        // Access was confirmed by this click: list the folders and check the choices again.
+        state.permission = permission;
+        await loadFolders();
+        resolveAll();
+        renderRecords();
+        if (state.folders === null) throw new Error('Le dossier de base n’a pas pu être lu.');
+        const pending = state.choices.filter(function (c) {
+          return c.folder === null || c.folder === undefined || (c.folder && state.folders.indexOf(c.folder) === -1);
+        });
+        if (pending.length) throw new Error('Dossier à choisir dans la liste, puis clique à nouveau.');
+      }
       const records = state.extraction.records;
       if (records.length > state.settings.maxRecords) {
         throw new Error(records.length + ' fiches sélectionnées : le maximum réglé est ' + state.settings.maxRecords + '.');
